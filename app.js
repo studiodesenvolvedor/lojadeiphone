@@ -28,6 +28,7 @@ const stage = document.querySelector('#stage');
 const phone = document.querySelector('#phone');
 const spin = document.querySelector('#spin');
 const grid = document.querySelector('#products');
+const search = document.querySelector('#search');
 const model = document.querySelector('#model');
 const finish = document.querySelector('#finish');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -120,8 +121,23 @@ function showProduct(product, color) {
 }
 
 const selected = new Map([[featuredProduct.id, featuredColor]]);
-function render(filter) {
-  const visible = products.filter(product => filter === 'Todos' || product.generation === filter);
+let activeGeneration = 'Todos';
+
+function normalize(value) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+}
+
+function matchingProducts(generation, query) {
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  return products.filter(product => {
+    if (generation !== 'Todos' && product.generation !== generation) return false;
+    const searchable = normalize([product.name, ...product.colors].join(' '));
+    return terms.every(term => searchable.includes(term));
+  });
+}
+
+function render() {
+  const visible = matchingProducts(activeGeneration, search.value);
   const cards = document.createDocumentFragment();
   for (const product of visible) {
     const card = document.createElement('article');
@@ -164,11 +180,17 @@ function render(filter) {
     view.addEventListener('click', () => {
       showProduct(product, pick.value);
       stage.focus({ preventScroll: true });
-      document.querySelector('#explorar').scrollIntoView();
+      stage.scrollIntoView({ block: 'center' });
     });
     controls.append(pick, view);
     card.querySelector('.card-info').append(controls);
     cards.append(card);
+  }
+  if (!visible.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = 'Nenhum modelo encontrado. Tente outro nome, cor ou geração.';
+    cards.append(empty);
   }
   grid.replaceChildren(cards);
   document.querySelector('#result-count').textContent =
@@ -178,11 +200,13 @@ for (const button of document.querySelectorAll('[data-filter]')) {
   button.addEventListener('click', () => {
     document.querySelector('[data-filter][aria-pressed="true"]').setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-pressed', 'true');
-    render(button.dataset.filter);
+    activeGeneration = button.dataset.filter;
+    render();
   });
 }
 showProduct(featuredProduct, featuredColor);
-render('Todos');
+search.addEventListener('input', render);
+render();
 draw();
 
 function playEntrance() {

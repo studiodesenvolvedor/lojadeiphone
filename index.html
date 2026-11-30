@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Conheça a JotaPe iPhones, explore os modelos em 3D e encontre a loja no mapa.">
-<title>JotaPe iPhones | Catálogo em 3D</title>
+<meta name="theme-color" content="#f8f6f3">
+<meta name="description" content="Explore o catálogo da JotaPê iPhones em Teresina, compare os acabamentos e gire os aparelhos em 3D.">
+<title>JotaPê iPhones | Vitrine em 3D</title>
 <link rel="icon" type="image/png" href="images/jotape-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" as="image" href="images/18-pro-max-burgundy-front.webp">
@@ -13,27 +14,48 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><img src="images/jotape-logo.png" alt="" width="64" height="64"><span class="brand-name">JotaPê iPhones</span></a><nav aria-label="Navegação principal"><a href="#explorar">Experiência 3D</a><a href="#catalogo">Catálogo</a><a href="#loja">Localização</a></nav></header>
+<header class="top shell">
+  <a class="brand" href="#" aria-label="JotaPê iPhones, início"><img src="images/jotape-logo.png" alt="" width="46" height="46"><span>JotaPê <strong>iPhones</strong></span></a>
+  <nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#loja">Localização</a><a class="nav-contact" href="https://www.instagram.com/jotapeiphones/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+</header>
 <main>
-<section class="hero" id="explorar">
-<div class="intro"><p class="eyebrow">VITRINE INTERATIVA</p><h1>Seu próximo<br>iPhone <em>em 3D.</em></h1><p>Explore cada ângulo, experimente as cores e encontre o modelo que combina com você.</p><a class="cta" href="#catalogo">Ver catálogo</a></div>
-<div class="viewer">
-<div class="stage" id="stage" tabindex="0" role="group" aria-label="Visualizador 3D. Use as setas para girar o aparelho.">
-<div class="orbit"></div><div class="floor"></div>
-<div class="phone" id="phone" aria-hidden="true"><div class="side left"></div><div class="side right"></div><div class="side upper"></div><div class="side lower"></div><div class="front"></div><div class="back"><div class="camera-unit"><span></span><span></span><span></span><i></i></div></div></div>
-</div>
-<div class="viewer-bar"><div><strong id="model">iPhone 18 Pro Max</strong><small id="finish">Bordô</small></div><button type="button" id="spin" aria-pressed="true">Pausar giro</button></div>
-</div>
-</section>
-<section id="catalogo" class="catalog"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU</p><h2>Explore o catálogo</h2></div><p>Modelos e acabamentos oficiais</p></div><div class="filter" role="group" aria-label="Filtrar por geração"><button data-filter="Todos" aria-pressed="true">Todos</button><button data-filter="18" aria-pressed="false">18</button><button data-filter="17" aria-pressed="false">17</button><button data-filter="16" aria-pressed="false">16</button><button data-filter="15" aria-pressed="false">15</button><button data-filter="14" aria-pressed="false">14</button><button data-filter="13" aria-pressed="false">13</button><button data-filter="12" aria-pressed="false">12</button><button data-filter="11" aria-pressed="false">11</button><button data-filter="SE" aria-pressed="false">SE</button></div><p class="result-count" id="result-count" aria-live="polite"></p><div class="grid" id="products"></div></section>
-<section id="loja" class="store" aria-labelledby="store-heading">
-  <div><h2 id="store-heading">JotaPe iPhones</h2><p>Teresina, PI</p></div>
-  <div class="store-actions">
-    <a class="cta" href="https://maps.google.com/maps/search/JotaPe/@-5.063700199127197,-42.79679870605469,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
-    <a class="store-social" href="https://www.instagram.com/jotapeiphones/" target="_blank" rel="noopener noreferrer">Instagram da loja</a>
-  </div>
-</section>
+  <section class="hero shell" id="explorar" aria-labelledby="hero-title">
+    <div class="intro">
+      <p class="eyebrow">JOTAPÊ IPHONES · TERESINA, PI</p>
+      <h1 id="hero-title">Explore seu<br>próximo <em>iPhone.</em></h1>
+      <p class="lede">Compare os modelos, escolha o acabamento e veja cada ângulo antes de decidir.</p>
+      <div class="hero-actions"><a class="cta" href="#catalogo">Explorar catálogo</a><a class="secondary" href="#loja">Conhecer a loja</a></div>
+    </div>
+    <div class="viewer">
+      <div class="stage" id="stage" tabindex="0" role="group" aria-label="Visualizador 3D. Use as setas para girar o aparelho.">
+        <div class="orbit"></div><div class="floor"></div>
+        <div class="phone" id="phone" aria-hidden="true"><div class="side left"></div><div class="side right"></div><div class="side upper"></div><div class="side lower"></div><div class="front"></div><div class="back"><div class="camera-unit"><span></span><span></span><span></span><i></i></div></div></div>
+        <p class="stage-hint">Arraste para girar</p>
+      </div>
+      <div class="viewer-bar"><div aria-live="polite"><strong id="model">iPhone 18 Pro Max</strong><small id="finish">Bordô</small></div><button type="button" id="spin" aria-pressed="true">Pausar giro</button></div>
+    </div>
+  </section>
+  <section id="catalogo" class="catalog shell" aria-labelledby="catalog-title">
+    <div class="section-head"><div><p class="eyebrow">DO IPHONE 11 AO 18 PRO MAX</p><h2 id="catalog-title">Catálogo de iPhones</h2></div><label class="search"><span>Buscar modelo ou cor</span><input id="search" type="search" placeholder="Ex.: 15 Pro ou Bordô" autocomplete="off"></label></div>
+    <div class="catalog-tools">
+      <div class="filter" role="group" aria-label="Filtrar por geração">
+        <button data-filter="Todos" aria-pressed="true">Todos</button><button data-filter="18" aria-pressed="false">18</button><button data-filter="17" aria-pressed="false">17</button><button data-filter="16" aria-pressed="false">16</button><button data-filter="15" aria-pressed="false">15</button><button data-filter="14" aria-pressed="false">14</button><button data-filter="13" aria-pressed="false">13</button><button data-filter="12" aria-pressed="false">12</button><button data-filter="11" aria-pressed="false">11</button><button data-filter="SE" aria-pressed="false">SE</button>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="products"></div>
+    <noscript><p>Ative o JavaScript para explorar o catálogo e o visualizador 3D.</p></noscript>
+  </section>
+  <section id="loja" class="store shell" aria-labelledby="store-heading">
+    <div class="store-inner">
+      <div><p class="eyebrow">TERESINA, PI</p><h2 id="store-heading">Visite a JotaPê.</h2><p>Consulte preços e disponibilidade pelo Instagram da loja.</p></div>
+      <div class="store-actions">
+        <a class="cta" href="https://maps.google.com/maps/search/JotaPe/@-5.063700199127197,-42.79679870605469,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+        <a class="secondary" href="https://www.instagram.com/jotapeiphones/" target="_blank" rel="noopener noreferrer">@jotapeiphones</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><a class="brand" href="#"><img src="images/jotape-logo.png" alt="JotaPê iPhones — início" width="64" height="64"></a><p>Vitrine demonstrativa · <a href="https://support.apple.com/pt-br/108044">Modelos e cores da Apple</a></p></footer>
+<footer class="shell"><span>JotaPê iPhones · Teresina, PI</span><a href="https://support.apple.com/pt-br/108044">Referência de modelos e cores</a></footer>
 </body>
 </html>
