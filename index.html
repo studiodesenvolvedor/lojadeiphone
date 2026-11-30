@@ -188,6 +188,54 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+
+@media (max-width: 680px) {
+  .shell { width: calc(100% - 32px); }
+  .top { min-height: 62px; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero { gap: 16px; padding-block: 16px 26px; }
+  .intro { padding-block: 6px 0; }
+  h1 { font-size: clamp(2.85rem, 11vw, 4.6rem); }
+  .eyebrow { letter-spacing: .09em; margin-bottom: 9px; }
+  .lede { margin-top: 13px; }
+  .hero-actions, .store-actions { margin-top: 16px; }
+  .cta, .secondary, .viewer-bar button, .filter button, .view { min-height: 44px; }
+  .viewer { border-radius: 18px; }
+  .stage { height: clamp(235px, 65vw, 340px); }
+  .phone, .phone.max, .phone.is-plus { --width: clamp(99px, 28vw, 139px); }
+  .phone.is-mini { --width: clamp(86px, 25vw, 119px); }
+  .stage-hint { bottom: 7px; right: 7px; font-size: .81rem; }
+  .viewer-bar { min-height: 60px; padding: 8px 11px; }
+  .viewer-bar button { max-width: 46%; line-height: 1.15; }
+  .catalog { padding-block: 23px 32px; }
+  .search { width: 100%; }
+  .search input, .finish-select { min-height: 44px; font-size: 1rem; }
+  .catalog-tools { display: block; margin-block: 12px; }
+  .filter { flex-wrap: nowrap; overflow-x: auto; padding: 4px 4px 7px; margin-inline: -4px; }
+  .filter button { min-width: 44px; flex: none; }
+  .filter button:focus-visible { outline-offset: -3px; }
+  .result-count { margin-top: 5px; }
+  .store-actions { align-items: stretch; }
+}
+@media (max-width: 520px) {
+  .top nav a[href="#loja"] { display: none; }
+  .card-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .card-info { padding: 12px; }
+  .mini { height: 172px; }
+  .mini img { max-height: 140px; }
+}
+@media (max-width: 360px) {
+  .shell { width: calc(100% - 24px); }
+  .top nav { gap: 5px; }
+  .brand img { width: 32px; height: 32px; }
+  .hero-actions, .store-actions { display: grid; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 680px) {
+  .is-opening :is(.top, .intro, .viewer, .catalog, .store, footer) {
+    animation-duration: .32s;
+    animation-delay: .67s;
+  }
+}
 </style>
 </head>
 <body>
@@ -649,6 +697,10 @@ const grid = document.querySelector('#products');
 const search = document.querySelector('#search');
 const model = document.querySelector('#model');
 const finish = document.querySelector('#finish');
+const smallScreen = matchMedia('(max-width: 680px)');
+if (matchMedia('(pointer: coarse)').matches) {
+  stage.querySelector('.stage-hint').textContent = 'Deslize para os lados';
+}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let pitch = -11;
@@ -680,15 +732,23 @@ reducedMotion.addEventListener('change', event => setSpin(!event.matches));
 
 stage.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0) return;
-  setSpin(false);
   stage.setPointerCapture(event.pointerId);
-  drag = { x: event.clientX, y: event.clientY };
+  drag = { x: event.clientX, y: event.clientY, active: false };
 });
 stage.addEventListener('pointermove', event => {
   if (!drag || !stage.hasPointerCapture(event.pointerId)) return;
-  yaw += (event.clientX - drag.x) * .7;
-  pitch = Math.max(-52, Math.min(52, pitch - (event.clientY - drag.y) * .55));
-  drag = { x: event.clientX, y: event.clientY };
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!drag.active) {
+    if (event.pointerType === 'touch' && (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy))) return;
+    if (Math.hypot(dx, dy) < 3) return;
+    drag.active = true;
+    setSpin(false);
+  }
+  yaw += dx * .7;
+  pitch = Math.max(-52, Math.min(52, pitch - dy * .55));
+  drag.x = event.clientX;
+  drag.y = event.clientY;
   draw();
 });
 stage.addEventListener('lostpointercapture', () => { drag = undefined; });
@@ -798,7 +858,7 @@ function render() {
     view.addEventListener('click', () => {
       showProduct(product, pick.value);
       stage.focus({ preventScroll: true });
-      stage.scrollIntoView({ block: 'center' });
+      stage.closest('.viewer').scrollIntoView({ block: 'center' });
     });
     controls.append(pick, view);
     card.querySelector('.card-info').append(controls);
@@ -848,7 +908,7 @@ function playEntrance() {
   const target = stage.getBoundingClientRect();
   const offsetX = target.left + target.width / 2 - viewport.width / 2;
   const offsetY = target.top + target.height / 2 - viewport.height / 2;
-  const duration = 2780;
+  const duration = smallScreen.matches ? 1080 : 2780;
   const sweep = Math.min(viewport.width * .15, 170);
   const approach = Math.min(viewport.height * .17, 145);
   document.body.classList.add('is-opening');
